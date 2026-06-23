@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        new Promise ((resolve, reject) => {
+            reject("error message")
+        }).then ((res) => {
+            //observable vs promise
+            // we have to write and subscribe
+            //observable are lazy but promises aren't if you create promise doesn't matter if its need then it will execute but in observable we need to execute subscribe
+
+            // function getUsers(){
+            //     fetch("https://jsonplaceholder.typicode.com/").then((res)=>{
+            //         debugger;
+            //         return res.json()
+            //     }).then(response =>{
+            //         debugger;
+            //     })
+
+                // const user = fetch("https://jsonplaceholder.typicode.com/users");
+                // const posts = fetch("https://jsonplaceholder.typicode.com/posts");
+
+                // promise.all([users, posts]).then(response => {
+                //    return Promise.all(response.map(res => res.json()));
+                // }).then((result) => {
+                //     debugger;
+                // })
+        //     }
+        // })
+
+        // const promise1 = new Promise( resolve => resolve('111'));
+        // const promise2 = new Promise( (resolve,reject) => reject('222'));
+        // const promise3 = new Promise( resolve => resolve('333'));
+
+        // Promise.all([promise1,promise2,promise3]).then((res)=> {
+        //     debugger;
+        // }).catch(err=>{
+        //     debugger;
+        // })
+
+        // Promise.allSettled([promise1,promise2,promise3]).then((res)=> {
+        //     debugger;
+        // }).catch(err=>{
+        //     debugger;
+        // })
+        // Promise.all - have limitation if any rejected will stop working and gives the error
+        // allSettled - do all request if it is rejected or resolved it won't gives the error
+
+        const user = fetch("https://jsonplaceholder.typicode.com/users");
+        const posts = fetch("https://jsonplaceholder.typicode.com/posts");
+        const photos = fetch("https://jsonplaceholder.typicode.com/photos");
+
+            promise.race([users, posts, photos]).then(response => {
+                return response.json();
+            }).then((result) => {
+                debugger;
+            })
+        })
+
+        promise([user,posts,photo]).then( res => {
+            return res.json();
+        })
+
+        async function getSquare(num) {
+            return num * num;
+        }
+
+        getSquare(23).then(res => {
+            consol.log(res)
+        })
+        
+        async function getUsers() {
+            return await fetch ("https://jsonplaceholder.typicode.com/users");
+        }
+
+        getUsers().then(res => res.json()).then(result =>{
+            debugger;
+        })
+
+    </script>
+    
+</body>
+</html>
+<script>
+//     Promise.all(...)
+
+// What it does: Runs promises in parallel and returns one promise that:
+
+// fulfills with an array of values when all input promises fulfill.
+// rejects early (short‑circuits) as soon as any one input promise rejects.Important nuance: The other async tasks do not stop running in the background; you just get a rejected result for the combined promise.
+

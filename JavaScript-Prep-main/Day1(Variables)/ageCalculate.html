@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var birthYear = 1998;
+        var CurrentYear = 2026;
+        var BirthMonth = 7;
+        var age = CurrentYear - birthYear;
+        var months = age * 12 + new Date().getMonth() + 1 - BirthMonth;
+
+        console.log("Your age is " + age + " years and" + months%12 + "months old");
+
+        function showAge() {
+            alert("Your age is " + age + " years and " + months%12 + " months old");
+        }
+    </script>
+    </script>
+    <button onclick="showAge()">Show Age</button>
+</body>
+</html>

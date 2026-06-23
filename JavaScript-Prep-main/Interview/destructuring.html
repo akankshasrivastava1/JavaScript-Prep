@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //destructuring is a feature in JavaScript that allows us to unpack values from arrays or properties from objects into distinct variables.
+        //  It provides a convenient way to extract data from complex structures and assign them to individual variables in a more concise
+        //  and readable manner.
+        var empObj = {
+            name: "Akanksha",
+            city: "Pune",
+            state: "Maharashtra",
+            country: "India",
+            mobile: '1122222222',
+            email: 'a@example.com',
+            branch: "IT"
+        };
+
+       // var empMobile = empObj.mobile; // we can access the mobile property of the object and assign it to a variable
+        //var empEmail = empObj.email; // we can access the email property of the object and assign it to a variable
+     
+        var {mobile, email, ...remainingFields} = empObj; // we can also use destructuring to access the properties of the object and assign them to variables in a single line
+    
+        debugger;
+        var {mobile: empMobile, email: empEmail} = empObj; // we can also use destructuring to access the properties of the object and assign them to variables with different names in a single line
+
+        console.log(mobile);
+        console.log(email);
+        console.log(remainingFields); // we can also use the rest operator to get the remaining properties of the object that are not destructured and assign them to a new object
+    
+        var cityList = ["Pune", "Mumbai", "Nagpur", "Nashik", "Aurangabad"];
+        var [city1, city2, ...remainingCities] = cityList; // we can also use destructuring to access the elements of the array and assign them to variables in a single line
+
+        console.log(city1);
+        console.log(city2);
+        console.log(remainingCities); 
+    </script>
+</body>
+</html>

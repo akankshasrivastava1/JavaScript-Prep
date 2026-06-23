@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- // hoisting is a behavior in JavaScript where variable and function declarations are moved to the top of their containing
+      scope during the compilation phase. This means that you can use variables and functions before they are declared in the code. However, only
+     the declarations are hoisted, not the initializations. So if you try to access a variable before it is initialized, you will 
+     get undefined. If you try to access a function before it is declared, you will get a reference error. -->
+
+    <script>// in js before declaring a variable we can use it and it will not throw an error but it will give us undefined because of hoisting
+        printName(); // we can call the function before declaring it because of hoisting
+        console.log(courseName); // before declaring the variable it will give us undefined because of hoisting
+        //console.log(courseDuration); // before declaring the let and const variables it will give us a reference error because of hoisting
+        debugger;
+        var courseName = "JavaScript";
+        console.log(courseName);
+
+       let courseDuration = "3 months";
+        console.log(getName);
+
+        //getName(); // function expressions are not hoisted because they are not function declarations, they are variable declarations and
+        //  only the variable declaration is hoisted but not the initialization. So if we try to call the function before it is declared,
+        //  we will get a reference error because the variable is hoisted but not initialized.
+
+        var getName = function() {
+            console.log("akanksha");
+        }
+        getName(); //we can call the function after declaring it because it is a function expression and it is not hoisted but the variable
+//declaration is hoisted but not initialized so we can call the function after declaring it but not before declaring it because of hoisting
+
+        debugger;
+        function printName() {
+            console.log("akankshaa");
+        }
+
+    
+        foo(); // foo is not a function declaration but a function expression, so it is not hoisted but the variable declaration 
+        // is hoisted but not initialized so we can call the function after declaring it but not before declaring it because of hoisting
+
+        var foo = function() {
+            console.log("I am a function expression");
+        }
+
+        function foo() {
+            console.log("I am a function declaration");
+        }
+
+  
+
+        //  var and normal function declarations are hoisted but let and const are not hoisted
+        console.log(courseDuration); // before declaring the variable it will give us a reference error because of hoisting
+        // let and const are not hoisted but they are in a temporal dead zone until they are declared and initialized
+        // temporal dead zone is the time between the start of the block and the declaration of the variable. During this time, the variable is 
+        // in a dead zone and cannot be accessed. If we try to access it, we will get a reference error.
+        // let and const also support hoisting but not in the same way as var and normal function declarations. They are hoisted but not
+        //  initialized, so they are in a temporal dead zone until they are declared and initialized. If we try to access them before they
+        //  are declared and initialized, we will get a reference error.
+    </script>
+</body>
+</html>

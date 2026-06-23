@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var courseNamer = "angular";
+        console.log(courseNamer.__proto__.__proto__)
+
+        // var roll = 123;
+        // console.log(roll.__proto__)
+
+        // var date = new Date();
+        // console.log(date.__proto__)
+
+        // var cityList = ['', '', ''];
+
+        // prototype - inheriting the properties 
+        //In js by default everything in object
+        // get all the methods and properies 
+        //it is just an object which is attached by javascript engine to array, object wheneevr create variable and function some methods and properites we are inheriting to another object like if we create variable string we are inheriting the string prototype property
+
+        // function printName(carName) {
+        //     debugger;
+        //     this.carModelName = carName;
+        // }
+
+        // printName.prototype.printNameOfCar = function() {
+        //     debugger;
+        //     console.log("Car Name is"+ this.carModelName)
+        // }
+
+        // const marutiCar = new printName("celerio");
+        // marutiCar.printNameOfCar()
+        Array.prototype.getSecondLastElement = function () {
+            return this[this.length - 2]
+        }
+
+        var cityList = ["pune", "Nagpur", "mumbai", "jaipur"];
+
+        var rollNoList = [11, 21, 13, 14, 15, 16];
+
+        console.log(rollNoList[rollNoList - 2]);
+
+        console.log(cityList.getSecondLastElement())
+
+        console.log(rollNoList.getSecondLastElement())
+
+        String.prototype.isUnderscorePrsent = function () {
+            debugger;
+            this.includes('_');
+        }
+
+        var simpleText = "This is sample text";
+        var simpleText2 = "This is _ sample text";
+
+        console.log(simpleText.isUnderscorePrsent());
+        console.log(simpleText2.isUnderscorePrsent());
+
+
+        const person = {
+            greet() {
+                console.log("hello")
+            }
+        }
+
+        const user = {}
+
+        user.__proto__ = person;
+
+        user.greet();
+
+    </script>
+</body>
+
+</html>

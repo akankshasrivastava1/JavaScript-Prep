@@ -1,0 +1,35 @@
+<!-- Create a one dropdown for sports and create one textbox.
+Give default values for both.
+Give same class name for dropdown and textbox.
+And First stored the dropdown selected value in console and textbox value in alert. -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function readValue() {
+            var selectedSport = document.getElementById("sports").value;
+            console.log(selectedSport);
+            document.getElementById("txtname").value = selectedSport;
+            alert(selectedSport);
+        }
+    </script>
+    <input type="text" id="txtname" value="Select a sport" class="input-field">
+
+    <select class="input-field" id="sports" onchange="readValue() ">
+        <option value=""  selected>Select a sport</option>
+        <option value="cricket" ss>Cricket</option>
+        <option value="football">Football</option>
+        <option value="hockey">Hockey</option>
+        <option value="tennis">Tennis</option>
+    </select>
+
+</body>
+
+</html>

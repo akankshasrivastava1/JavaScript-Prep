@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var mahaCityList = ["Pune", "Mumbai", "Nagpur"];
+
+        var rajCityList = ["Jaipur", "Udaipur", "Jodhpur"];
+
+        var indiaCityList = mahaCityList.concat(rajCityList); // concatenation of two arrays
+        //console.log(indiaCityList);
+
+        var indList = [...mahaCityList, ...rajCityList]; // spread operator to concatenate two arrays
+        console.log(indList);
+
+        var indList2 = [...mahaCityList, "Nashik", "Aurangabad", ...rajCityList]; // we can also add new elements in the array while concatenating two arrays using spread operator
+        console.log(indList2);
+
+        var copyMahaList = [...mahaCityList]; // we can also create a copy of an array using spread operator
+       
+        copyMahaList.push("Thane");
+
+        console.log(copyMahaList);
+
+        var studentBasicDetails = {
+            name: "Akanksha",
+            mobile: '1122222222',
+            email: 'a@example.com'
+        };
+
+        var studentAddress = {
+            city: 'Pune',
+            state: 'Maharashtra',
+            country: 'India'
+        };
+
+        var studentObj = {...studentBasicDetails,  altMob:'1234567890', ...studentAddress}; // we can also merge two objects using spread operator
+        console.log(studentObj);
+
+        var courseName = "JavaScript";
+        var charArray = [...courseName]; // we can also convert a string into an array of characters using spread operator
+        var charArray2 = {...courseName}; // we can also convert a string into an object using spread operator but it will give us an object with index as key and character as value
+        var chatList = courseName.split(''); // we can also convert a string into an array of characters using split method
+        console.log(charArray);
+        console.log(chatList);
+
+
+        function addNumber(...params){
+            debugger;
+
+            var total = 0;
+            params.forEach( element => {
+                total = total + element;
+            });
+            return total;
+        }
+
+        debugger;
+        addNumber(2,3); // if we pass more arguments than the parameters defined in the function, it will not throw an error but it will ignore the extra arguments and only consider the arguments that are defined in the parameters. So in this case, it will only consider 2 and 3 and ignore any extra arguments passed to the function.
+        addNumber(2,3,4,5,6); // if we pass more arguments than the parameters defined in the function, it will not throw an error but it will ignore the extra arguments and only consider the arguments that are defined in the parameters. So in this case, it will only consider 2 and 3 and ignore any extra arguments passed to the function.
+    
+        function addNumber2(param1, param2, ...params){
+            debugger;
+
+            var total = 0;
+            params.forEach( element => {
+                total = total + element;
+            });
+            return total;
+        }
+        addNumber2(2,3,42,5,6);
+
+        // rest vs spread operator -
+        // rest operator is used to collect the remaining elements into an array and it is used in function parameters to collect the remaining arguments into an array. It is denoted by three dots (...) followed by the name of the array that will hold the remaining elements.
+        // spread operator is used to spread the elements of an array or object into individual elements and
+    </script>
+</body>
+</html>

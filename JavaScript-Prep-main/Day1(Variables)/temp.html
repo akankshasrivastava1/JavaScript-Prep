@@ -1,0 +1,26 @@
+<!-- Create a variable to store temperature in Celsius
+Convert to Fahrenheit: (C × 9/5) + 32
+Convert to Kelvin: C + 273.15
+Display all three temperatures formatted as: "Celsius: X°C, Fahrenheit: Y°F, Kelvin: Z°K"
+Print in both console and a paragraph tag -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="tempDisplay"></p>
+    <script>
+        var celsius = 25;
+        var fahrenheit = (celsius * 9/5) + 32;
+        var kelvin = celsius + 273.15;
+
+        var displayText = "Celsius: " + celsius + "°C, Fahrenheit: " + fahrenheit + "°F, Kelvin: " + kelvin + "°K";
+
+        console.log(displayText);
+        document.getElementById("tempDisplay").innerHTML = displayText;
+    </script>
+</body>
+</html>

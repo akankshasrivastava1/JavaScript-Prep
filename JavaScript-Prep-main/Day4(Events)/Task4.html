@@ -1,0 +1,28 @@
+<!-- Task 4 (Change Event)
+Create a dropdown with options of fruits
+add on change event and show selected value in strong tag -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function onSelectedFruit() {
+            var selectElement = document.getElementById("fruitSelect");
+            var selectedValue = selectElement.value;
+            document.getElementById("selectedFruit").textContent = selectedValue;
+        }
+    </script>
+    <select class="form-select" id="fruitSelect" onchange="onSelectedFruit()">
+        <option value="" selected>Select Fruits</option>
+        <option value="Apple">Apple</option>
+        <option value="Banana">Banana</option>
+        <option value="Cherry">Cherry</option>
+    </select>
+        <strong style="color: red;" id="selectedFruit"></strong>
+</body>
+</html>

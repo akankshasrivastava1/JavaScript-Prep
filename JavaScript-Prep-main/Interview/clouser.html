@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        var globalTechName = "JavaScript"; // global variable
+
+
+        // lexical scoping is a feature in JavaScript where the scope of a variable is determined by its position in the source code. This means that a variable defined in a function is only accessible within that function and any nested functions, but not outside of it.
+        // Lexical scoping allows for the creation of closures, which are functions that have access to variables from their outer scope even after the outer function has returned.
+        // closure is a feature in JavaScript where an inner function has access to the outer function's variables and parameters even after the outer function has returned. This allows the inner function to maintain a reference to the outer function's scope, which can be useful for creating private variables and functions.
+        // whatever variables and parameters that are in the parent function's scope, the child function can access them 
+        
+        function outerFunction() {
+            debugger;
+            var outerVariable = "I am an outer variable";
+            let duration = "3 months";
+
+            function innerFunction() {
+                debugger;
+                console.log(globalTechName); // inner function has access to global variable
+                var innerVariable = "I am an inner variable";
+                console.log(outerVariable) // inner function has access to outer variable
+
+                function innerMostFunction() {
+                    debugger;
+                    console.log(duration); // inner most function has access to duration variable
+                    console.log(innerVariable); // inner most function has access to inner variable
+                    console.log(outerVariable); // inner most function has access to outer variable
+                }
+                innerMostFunction()
+            }
+
+           innerFunction(); // we can call the inner function inside the outer function because it has access to the outer variable through closure
+        }
+
+        // closure - function bundle together we can access all the variables and parameters of the outer function
+        //  when clouser is created at the time of creation of the inner function it has access to the outer function's variables and parameters and it maintains a reference to the outer function's scope. So when we call the inner function, it still has access to the outer variable through closure.
+        // if parent function has some variable and inner function is not using then clouser will not be created
+        
+        outerFunction(); // we can call the outer function and it will call the inner function and inner most function because of closure
+    
+        // setTimeout  - want to execute a function after a certain amount of time, we can use setTimeout function. It takes two parameters, the first parameter is the function that we want to execute and the second parameter is the time in milliseconds after which we want to execute the function. We can also pass arguments to the function that we want to execute after the certain amount of time.
+        function printName(){
+            debugger;
+
+            var languageName = "JavaScript";
+            setTimeout(() => {
+                debugger;
+                console.log(globalTechName); 
+            }, 2000);
+        }
+        
+    //printName(); // we can call the function and it will execute the setTimeout function after 2 seconds and it will print the global variable because of closure
+    
+    function getIncrementedValue(){
+        var count = 0;
+
+        return function incrementCount(){
+            debugger;
+            count++;
+            console.log(count);
+        }
+
+    }
+    var getValue = getIncrementedValue(); 
+    debugger;
+    getValue(); // 1
+    getValue(); // 2
+    getValue(); // 3
+    getValue = null
+    getValue(); // it will give us an error because we have set the getValue to null but the count variable is still in memory because of closure and it is not garbage collected because the inner function has a reference to the outer function's scope through closure, so it will not be garbage collected until the inner function is garbage collected. So when we call the getValue function after setting it to null, it will give us an error because the inner function is still trying to access the count variable through closure but it is not able to access it because it has been set to null.
+    
+    for(var i = 0; i < 3; i++){
+        setTimeout(() => {
+            debugger;
+            console.log(i); // it will print 3 three times because of closure, the inner function has access to the outer variable i through closure and it maintains a reference to the outer variable i, so when we call the inner function after the loop has finished executing, it will print the value of i which is 3.
+        }, 6000);
+    }
+
+    // for(let j = 0; j < 3; j++){
+    //     setTimeout(() => {
+    //         debugger;
+    //         console.log(j); // it will print 0, 1, 2 because of closure, the inner function has access to the outer variable j through closure and it maintains a reference to the outer variable j, so when we call the inner function after the loop has finished executing, it will print the value of j which is 0, 1, 2 because of block scope of let keyword.
+    //     }, 6000);
+    // }
+
+    // for(var i = 0; i < 3; i++){
+    //  function print(){
+    //     debugger;
+    //     console.log(i); // it will print 0, 1, 2 because of closure, the inner function has access to the outer variable i through closure and it maintains a reference to the outer variable i, so when we call the inner function after the loop has finished executing, it will print the value of i which is 0, 1, 2 because we are calling the printI function inside the loop and it will create a new closure for each iteration of the loop and it will maintain a reference to the outer variable i for each iteration of the loop.
+    // };
+    // print();
+    // }
+
+    // self executing function or immediately invoked function expression (IIFE) is a function that is executed immediately after it is defined. It is commonly used in JavaScript to create a new scope and avoid polluting the global scope. It is also used to create closures and maintain a reference to the outer variables and parameters through closure.
+    for(var i = 0; i < 3; i++){
+       (function (index) {
+        console.log(index); // it will print 0, 1, 2 because of closure, the inner function has access to the outer variable index through closure and it maintains a reference to the outer variable index, so when we call the inner function after the loop has finished executing, it will print the value of index which is 0, 1, 2 because we are passing the index variable as an argument to the inner function and it will create a new closure for each iteration of the loop and it will maintain a reference to the outer variable index for each iteration of the loop.
+       }, 10, i);
+
+       (function (i) {
+        console.log(i);
+       })(i)
+    }
+
+    </script>
+</body>
+</html>

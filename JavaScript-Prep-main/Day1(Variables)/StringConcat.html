@@ -1,0 +1,32 @@
+<!-- Task - String Concatenation Challenge
+Create 4 variables to store: product name, price, quantity, and discount percentage
+Calculate the final price: (price × quantity) - (discount percentage of total)
+Create a formatted string: "Product: [name], Original Total: $[amount], Discount: $[discount], Final Price: $[final]"
+Print the formatted string in console and in an alert -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var productName = "Gadget";
+        var price = 50;
+        var quantity = 3;
+        var discountPercentage = 10;
+
+        var originalTotal = price * quantity;
+        var discountAmount = (discountPercentage / 100) * originalTotal;
+        var finalPrice = originalTotal - discountAmount;
+
+        var formattedString = "Product: " + productName + ", Original Total: $" + originalTotal.toFixed(2) + ", Discount: $" + discountAmount.toFixed(2) + ", Final Price: $" + finalPrice.toFixed(2);
+
+        console.log(formattedString);
+        alert(formattedString);
+    </script>
+</body>
+</html>
+

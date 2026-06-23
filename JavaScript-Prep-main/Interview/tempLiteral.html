@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var fname = "Akanksha";
+        var lname = "Srivastava";
+
+        var fullName = fname + " " + lname; // concatenation
+        console.log(fullName);
+
+        var fullName2 = `${fname} ${lname}`; // template literal
+        console.log(fullName2);
+
+        var message = "this is a message";
+        message = message + " for you"; // concatenation
+
+        var newMesage = `this is line 1
+        this is line 2
+        this is line 3`; // template literal
+        
+        function getPieValue(){
+            return 3.14;
+        }
+
+        var sampleText = "pie value is " + getPieValue()+ "";
+        //debugger;
+        
+        var sampleText2 = `pie value is ${getPieValue()}`; // we can also use template literal to call a function and get the value returned by the function
+        function printStr(strings, ...values){
+
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //we have two types queue micro stack and macro stack  - wheneever we have some asynchronous code, those get sent to different queue for execuitions. It will wait of there. once your all asynchronous code is done then it will comes into the picture
+        //Microtask => promise -- execute first
+        //MacroTask => setTime, SetImnet, SetImmedi
+
+        console.log("start");
+        setTimeout(() => console.log("timeout 11"),2);
+        Promise.resolve().then(() => console.log("promise"));
+        fetch("https://jsonplaceholder.typicode.com/users").then((res=> res.json()).then((response=>{
+            console.log("API Call" +response)
+        })))
+        setTimeout(() => console.log("timeout 22"),30000);
+        console.log("end");
+        // Javascript is a synchronous language execute code line by line 
+        //what happens when we have asynchronous code
+
+    </script>
+</body>
+</html>

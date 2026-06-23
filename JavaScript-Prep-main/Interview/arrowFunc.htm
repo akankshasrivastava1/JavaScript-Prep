@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        printDetails();
+        function printDetails() {
+            console.log("I am a function declaration");
+        }
+        
+        //printStudDetails(); // undefined because of hoisting - variables declared with var keyword are hoisted but not initialized so it will give us undefined
+        var printStudDetails = () => {
+            console.log("I am an arrow function");
+        }
+        printStudDetails();
+
+
+        function getSum(num1, num2) {
+            return num1 + num2;
+        }
+        
+        var result = getSum(2, 3);
+        alert(result);
+
+        var getSumOfTwoNo = (num1, num2) => {
+            return num1 + num2;
+        }
+
+        var getSumOfNums = (num1, num2) => num1 + num2; // if we have only one statement in the function body then we can omit the curly braces and the return keyword
+
+        var result2 = getSumOfTwoNo(4, 5);
+        debugger;
+        alert(result2);
+
+    </script>
+</body>
+</html>

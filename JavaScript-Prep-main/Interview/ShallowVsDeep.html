@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var student1Obj = {
+            name: 'aaa',
+            city: 'Pune',
+            state: undefined,
+            mobile: '1234567880',
+            projectDetails: {
+                projectName: 'A-1',
+                duration: '2 Months'
+            }
+        };
+
+        // we create shallow copy with help of spread opertor(object.assign or directly assign to new variable) whatever we change the shallow also refelect to original object refernce because their memory refernce same like object stores value in heap (Memory sharing same) if it is object or either nested memory refernce are same whatever we make changes will reflect
+        
+        // var stud2Obj = student1Obj;      // <-- same reference (no copy)
+        // stud2Obj.city = "Mumbai";        // <-- changes student1Obj.city too
+        // console.log(stud2Obj);
+        // conole.log(student1Obj.city); // "Pune" Not changed 
+        // // city is a primitive (string), so it is copied as a VALUE, not reference.
+        
+        // debugger;
+
+        // var copiedStudent = { ...student1Obj };  // <-- shallow copy (top-level only)
+        // copiedStudent.city = "Nagpur";
+
+        // debugger;
+
+        // console.log(copiedStudent);
+
+        // // Still shallow: nested object is SHARED between copiedStudent and student1Obj
+        // copiedStudent.projectDetails.projectName = "B-1";
+
+        // debugger;
+
+        //In deep copy memory refernce are different not changed the values if it is nested we can't change
+        var strObj = JSON.stringify(student1Obj);
+        var student2Obj = JSON.parse(strObj);
+
+
+
+        student2Obj.city = "GOA";
+        student2Obj.projectDetails.projectName = "C-1";
+        console.log(student2Obj);
+        debugger;
+
+
+        var newCloneObj = structuredClone(student1Obj);
+
+        newCloneObj.city = "Jaipur";
+        newCloneObj.projectDetails.projectName = "P-1";
+        console.log( newCloneObj);
+        debugger;
+
+
+        // Shallow copy means only the main object is copied, but any nested objects or inner values still point to the same memory location. Because the inner objects are shared, changing them in the copied object will also change them in the original. This happens because objects in JavaScript are stored in the heap, and shallow copying only copies the reference, not the actual nested data.
+        //Deep copy means both the main object and all nested objects get their own new memory references. Nothing is shared. Any changes made to the deep copy do not affect the original object, even if it has deeply nested structures.
+
+    </script>
+</body>
+</html>

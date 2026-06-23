@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        (function(){
+            console.log("self invoking function");
+        })(); // self invoking function is a function that is invoked immediately after it is defined. It is also known as an immediately invoked function expression (IIFE). It is a function that is defined and executed immediately. It is a common pattern in JavaScript to create a new scope and avoid polluting the global scope. It is also used to create private variables and functions.
+
+        (function(message){
+            console.log(message);
+        })("This is simple text"); // we can also pass arguments to the self invoking function
+
+        //anonymous function is a function that does not have a name. It is also known as a function expression. It is a function that is defined without a name and can be assigned to a variable or passed as an argument to another function. It is commonly used in JavaScript for callbacks and event handlers.
+        var getPieValue = function () {
+            return 3.14;
+        } //callback and event handler
+
+        console.log(getPieValue()); // we can call the function expression after declaring it but not before declaring it because of hoisting
+
+        //named function expression is a function that has a name and is assigned to a variable. It is also known as a function expression. It is a function that is defined with a name and can be assigned to a variable or passed as an argument to another function. It is commonly used in JavaScript for callbacks and event handlers.
+        var getSumOfTwoNumbers = function getSum(a, b) {
+            debugger;
+            //getSum(2, 3);
+            return a + b;
+        };
+
+        setTimeout(() => {
+            console.log('3000 sec'); 
+        }, 3000); // we can also use anonymous function in setTimeout and setInterval
+
+        // pure function is a function that always returns the same output for the same input and has no side effects. It does not modify any external state and does not depend on any external state. It is a function that is deterministic and does not have any side effects. It is commonly used in functional programming and is a key concept in functional programming.
+        // it wouldn't access the any global variable and it would only depend on the input parameters and it would not modify any external state. It would always return the same output for the same input and it would not have any side effects. It is a function that is pure and does not have any side effects.
+        function getSquare(num){
+            return num * num;
+        }
+
+        getSquare(2);
+
+        var sumValue = 2;
+
+        //not pure function is a function that does not always return the same output for the same input and has side effects. It modifies external state or depends on external state. It is a function that is not deterministic and has side effects. It is commonly used in imperative programming and is a key concept in imperative programming.
+        // function getSumOFSquare(num){
+        //     return (num * num) + sumValue; // we can access the variable declared in the outer function because of closure
+        // }
+        // getSumOFSquare(4) //18
+        // getSumOFSquare(4) // 18 because the value of sumValue is not changing and it is not a pure function because it depends on the external state which is sumValue variable
+        // sumValue = 3; // we are changing the value of sumValue variable which is an external state and it is not a pure function because it depends on the external state which is sumValue variable
+        // getSumOFSquare(4) // 19 because the value of sumValue is changing and it is not a pure function because it depends on the external state which is sumValue variable
+        // console.log(getSumOfTwoNumbers(2, 3)); 
+
+
+        // callback function is a function that is passed as an argument to another function and is executed after some operation is completed. It is commonly used in JavaScript for asynchronous programming and event handling. It is a function that is called back after some operation is completed. It is commonly used in JavaScript for asynchronous programming and event handling.
+        // function getSumOfTWo(num1, num2, printFun){
+        //     debugger;
+        //    var result = num1 + num2;
+        //    var message = "Addition is: " + result;
+           
+        //    printFun(message); // we can pass a function as an argument to another function and it
+        // }
+
+        // function printMessage(message){
+        //     debugger;
+        //     alert(message);
+        // }
+
+        // debugger;
+        // getSumOfTWo(2, 3, printMessage);
+
+        // higher order function is a function that takes one or more functions as arguments and/or returns a function as its result. It is commonly used in JavaScript for functional programming and is a key concept in functional programming.
+        // function getSum(num1) {
+        //     return function(num2) {
+        //         console.log(num1, num2);
+        //     }
+        // }
+
+        // function getSumOfNumbers(num1) {
+        //     return function(num2) {
+        //         return function(num3) {
+        //             return num1 + num2 + num3;
+        //         }
+        //     }
+        // }
+        // debugger;
+        // getSum(2)(3); // we can also call the function in this way because the inner function has access to the outer function's variables and parameters through closure
+        // getSumOfNumbers(2)(3)(4); 
+    
+    // generator function is a function that can be paused and resumed at any time. It is commonly used in JavaScript for asynchronous programming and is a key concept in asynchronous programming. 
+    // function* getSum() { 
+    //    debugger;
+    //     console.log(1*1);
+    //     yield 0;
+    //     debugger;
+    //     console.log(2*2);
+    //     yield 1;
+    //     debugger;
+    //     console.log(3*3);
+    //     yield 2;
+    //     console.log(4*4);
+        
+    // }
+    // debugger;
+    // var sum = getSum();
+    // sum.next(); // 1
+
+    // console.log("Break")
+    // sum.next(); // 4
+    // console.log("Break")
+    // sum.next(); // 9
+
+    
+    var studentData = {
+        printName: function() {
+            console.log("akanksha");
+        },
+        getRollNo: function() {
+            return 123;
+        }
+    }
+
+    studentData.printName();
+    studentData
+
+    var funArray = [
+        function () { return 121},
+        function () { return 122},
+        function () { console.log(432)}
+    ]
+
+    console.log(funArray[0]());
+
+    </script>
+</body>
+</html>

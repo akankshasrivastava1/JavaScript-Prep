@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    table { border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    th { background: #f6f6f6; }
+  </style>
+
+<body>
+    <table id="tblProductDetails">
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+    </table>
+
+    <table id="tblUsersDetails">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </table>
+
+    <script>
+        var mobileProduct = {
+            name: "iPhone 12",
+            price: 999,
+            ram: "4GB",
+            storage: "64GB",
+            camera: "12MP",
+            display: "6.1 inch",
+            processor: "A14 Bionic",
+        };
+
+        var laptopProduct = {
+            name: "MacBook Pro",
+            price: 1299,
+            ram: "8GB",
+            storage: "256GB",
+            camera: "720p FaceTime HD",
+            display: "13.3 inch",
+            processor: "Apple M1",
+        };
+
+        function getUsers() {
+            fetch('https://jsonplaceholder.typicode.com/users')
+                .then(response => response.json())
+                .then(usersList => {
+                    console.log(usersList);
+                    debugger;
+                    usersList.forEach(user => {
+                        var tr = document.createElement('tr');
+
+                        var nameTd = document.createElement('td');
+                        nameTd.innerText = user.name;
+                        tr.append(nameTd);
+
+                        var emailTd = document.createElement('td');
+                        emailTd.innerText = user.email;
+                        tr.append(emailTd);
+
+                        do cument.getElementById('tblUsersDetails').append(tr);
+                    });
+                })
+                .catch(err => console.error('Failed to fetch users:', err));
+        }
+
+        var keysList = Object.keys(mobileProduct); // it will give us an array of keys of the object
+
+        keysList.forEach(keyName => {
+            var tr = document.createElement('tr');
+
+            var keyTd = document.createElement('td');
+            keyTd.innerText = keyName;
+            tr.append(keyTd);
+
+            var valueTd = document.createElement('td');
+            valueTd.innerText = mobileProduct[keyName];
+            tr.append(valueTd);
+
+            document.getElementById('tblProductDetails').append(tr);
+        });
+
+        var keysList2 = Object.keys(laptopProduct);
+        debugger;
+
+        var valuesList = Object.values(mobileProduct); // it will give us an array of values of the object
+        var valuesList2 = Object.values(laptopProduct);
+
+        debugger;
+
+        var keyValuePairList = Object.entries(mobileProduct); // it will give us an array of key-value pairs of the object
+        var keyValuePairList2 = Object.entries(laptopProduct);
+        debugger;
+
+        // ✅ Make sure to call the function so the users table is filled
+        getUsers();
+    </script>
+</body>
+</html>
+``

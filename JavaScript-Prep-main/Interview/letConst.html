@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // var global or 
+
+        var courserName = "JavaScript"; // global variable
+        let duration = "3 months";
+        const courseFee = 1000; 
+
+        function print() {
+            console.log(courserName); // we can access the global variable inside the function because of global scope
+            if(true){
+                var courseName = "ReactJS";
+                // we can access the variable declared with var keyword inside the block because of function scope
+            }
+            console.log(courseName); 
+            console.log(index)
+
+            for(var index = 0; index < 3; index++){
+                console.log('index: ' + index);
+            }
+            console.log('index outside the loop: ' + index); // we can access the variable declared with var keyword outside the loop because of function scope
+        }
+        print();
+
+         function print1() {
+            
+            console.log(srNo); // not defined because index variable is declared with let keyword and it is block scoped so we cannot access it outside the loop
+            
+
+            let srNo =1231;
+            //console.log(product); // not defined because product variable is declared with let keyword and it is block scoped so we cannot access it outside the block
+
+            if(true){
+                let product = "Mobile";
+                console.log(product); // we can access the variable declared with let keyword inside the block because of block scope
+            }
+            for(let index = 0; index < 3; index++){
+                console.log('index inside for loop : ' + index);
+            }
+            console.log('index outside the loop: ' + index); // we can access the variable declared with var keyword outside the loop because of function scope
+        }
+        print1();
+
+        // let = > variable value is going to be changed
+        // const => variable value is not going to be changed but we can change the value of the object or array declared with const keyword because it is a reference type
+ 
+        const price = 1000;
+
+        //price = 1400;
+
+        const studentObj = {
+            studName: "Akanksha",
+            city: 'pune'
+        };
+        studentObj.studName = "Aniket"; // we can change the value of the property of the object declared with const keyword because it is a reference type
+       
+        const cityList = ["Pune", "Mumbai", "Bangalore"];
+        cityList.push("Delhi"); // we can change the value of the array declared with const keyword because it is a reference type
+        console.log(cityList);
+    </script>
+</body>
+</html>
