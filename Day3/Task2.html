@@ -1,0 +1,26 @@
+<!-- Create a dropdown with some options of fruits
+Read selected fruit store it in a variable and print value in console. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="fruitDropdown" onchange="readSelectedFruit()">
+        <option value="">Select a fruit</option>
+        <option value="apple">Apple</option>
+        <option value="banana">Banana</option>
+        <option value="orange">Orange</option>
+        <option value="grape">Grape</option>
+    </select>
+
+    <script>
+        function readSelectedFruit() {
+            var selectedFruit = document.getElementById("fruitDropdown").value;
+            console.log("Selected fruit:", selectedFruit);
+        }
+    </script>
+</body>
+</html>

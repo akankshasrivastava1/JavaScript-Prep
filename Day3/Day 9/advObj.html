@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var employee = {
+            name: 'akanksha',
+            email: 'aa@example.com',
+            mobile: 1234567890,
+            parmanentAddress: {
+                city: 'pune',
+                address: 'abc road',
+                pincode: 411001
+            },
+            alternateAddress: {
+                city: 'mumbai',
+                address: 'xyz road',
+                pincode: 400001
+            },
+            skills: ['javascript', 'html', 'css'],
+        
+            isActive : true,
+
+            currentProject : {
+            ProjectName: 'Project A',
+            technology: ['javascript', 'html', 'css'],
+            teamDetails: {
+                teamLead: 'John Doe',
+                teamMembers: ['Alice', 'Bob', 'Charlie'],
+                teamcount: 8
+            },
+            projects: [
+                {name: 'BankERP', teamSize: 3},
+                {name: 'RetailApp', teamSize: 5}
+            ]
+        }
+    };
+        //console.log(employee.parmanentAddress.city);
+        console.log(employee['parmanentAddress']['city']);
+        console.log(employee.skills[0]);
+        console.log(employee.skills[employee.skills.length - 2]);
+
+        employee.currentProject.teamDetails.teamcount = 10; 
+
+        var studentData = [
+            {id:12, name:'aa', city:'Pune', state: 'MH'},
+            {id:32, name:'bb', city:'Pune', state: 'MH'},
+            {id:42, name:'cc', city:'mumbai', state: 'MH'},
+            {id:23, name:'dd', city:'goa', state: 'MH'},
+            {id:56, name:'ee', city:'noida', state: 'UP'},
+        ]
+        var studFromPune = studentData.filter(m => m.city == 'Pune' && m.state == 'MH');{
+           debugger
+        }
+
+        var employeeList = [
+            {empId: 322, name: 'aa', city: 'Pune', project: {name:'bankErp', teamSize: 10}, skill: ['javascript', 'angular', 'css']},
+            {empId: 322, name: 'aa', city: 'Pune', project: {name:'bankErp', teamSize: 3}, skill: ['javascript', 'html', 'css']},
+            {empId: 322, name: 'aa', city: 'Pune', project: {name:'bankErp', teamSize: 5}, skill: ['javascript', 'html', 'css']},
+            {empId: 322, name: 'aa', city: 'Pune', project: {name:'bankErp', teamSize: 8}, skill: ['javascript', 'html', 'css']},
+            {empId: 322, name: 'aa', city: 'Pune', project: {name:'bankErp', teamSize: 12}, skill: ['javascript', 'html', 'css']}
+        ]
+//filter method is used to filter the data based on the condition provided in the callback function and it returns a new array with the filtered data(return multiple matching elements)
+//find method is used to find the first element in the array that satisfies the condition provided in the callback function and it returns the first element that satisfies the condition(find gives the first matching element)
+        var emp2 = employeeList.filter(x => x.project.teamSize > 5 );
+
+        var javascriptEmp = employeeList.filter(x => x.skill.includes('javascript'));
+        
+        var empwithP = employeeList.filter(x => x.city.toLowerCase().startsWith('p'));
+
+        var ispuneEmp = employeeList.find(m=>m.city == 'Pune');
+
+        var isPune1 
+        var rollNo = [11,22,33,44,55];
+
+        console.log(rollNo[0]);
+        console.log(studentData[0].city);
+
+        studentData[3].name = 'dd';
+        console.log(studentData);
+
+        console.log(employeeList[0].project.name);
+        console.log(employeeList[0].skill[employeeList[0].skill.length - 1]);
+    </script>
+</body>
+</html>

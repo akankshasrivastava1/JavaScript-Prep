@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body onscroll="onPageScrolled()" onresize="onPagewidth()">
+    <script>
+        function onPageScrolled()
+        {
+            console.log("Page Scrolled")
+        }
+
+        function onPagewidth()
+        {
+            console.log("Page Width Changed");
+        }
+
+        function readTextValue() {
+            debugger;
+            var name = document.querySelector(".form-control").value;
+            alert(name);
+        }
+
+        function onChangeState() {
+            debugger;
+            var name = document.querySelector("select").value;
+            alert(name);
+        }
+
+        function onTextValueChanges(eventDate)
+        {
+            debugger;
+            console.log("Text Value Changed");
+        }
+    </script>
+    <div class="row">
+        <div class="col-3">
+            <input type="text" onfocus="" onblur="" oninput="onTextValueChanges(event)" class="form-control" placeholder="Enter Name">
+        </div>
+        <div class="col-3">
+            <button onclick="readTextValue()">Read</button>
+        </div>
+        <div class="col-3">
+            <h1 onclick="readTextValue()">Click ME</h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
+            <select name="" id="">
+                <option value="" onchange="onChangeState(event)">Select State</option>
+                <option value="AP">AP</option>
+                <option value="TS">TS</option>
+                <option value="KA">KA</option>
+            </select>
+        </div>
+        <div class="col-4">
+            <button onclick="onclickLanguage(event, 'Java')">Java</button>
+            <button onclick="onclickLanguage(event, 'Python')">Python</button>
+            <button onclick="onclickLanguage(event, 'C#')">C#</button> 
+            <button onclick="onclickLanguage(event, 'Angular')">Angular</button>
+        </div>
+        <div class="col-4">
+            <button class="btn btn-primary" onclick="readBtnText(event)">Java</button>
+            <button class="btn btn-primary" onclick="readBtnText(event)">Python</button>
+            <button class="btn btn-primary" onclick="readBtnText(event)">C#</button> 
+            <button class="btn btn-primary" onclick="readBtnText(event)">Angular</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-3 bg-warning p-4" onmouseenter="onMouseEnterDiv()" onmouseleave="onMouseLeaveDiv()">
+            Div area
+        </div>
+
+        <div class="col-3">
+            <input type="text" onkeydown="onKeyDown()">
+        </div>
+    </div>
+    <div style="height: 400px;" class="bg-danger" onclick="getMousePosition(event)"></div>
+    <script>
+        function getMousePosition(event)
+        {
+            debugger;
+           console.log("Mouse X: " + event.clientX + " Mouse Y: " + event.clientY);
+        }
+        function readBtnText(event)
+        {
+            var btnText = event.target.innerText;
+        }
+        function onKeyDown()
+        {
+            console.log("Key Pressed");
+        }
+
+        function onMouseEnterDiv()
+        {
+            console.log("Mouse Entered");
+        }
+
+        function onMouseLeaveDiv()
+        {
+            console.log("Mouse Left");
+        }
+
+        function onclickLanguage(event, langName)
+        {
+            alert(langName);
+        }
+    </script>
+</body>
+</html>

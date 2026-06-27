@@ -1,0 +1,23 @@
+<!-- Create a one textbox and provide value and id to it.
+Give the by default value to that textbox
+Read the value of the textbox by using getElementById and display value in alert box. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="txtName" value="John Doe" />
+    <button onclick="readTextValue()">Read Value</button>
+
+    <script>
+        function readTextValue() {
+            var name = document.getElementById("txtName").value;
+            alert(name);
+        }
+    </script>
+</body>
+</html>

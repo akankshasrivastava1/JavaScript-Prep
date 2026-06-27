@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <script>
+        function readTextValue() {
+            debugger;
+            var name = document.getElementById("txtName").value;
+            // var name = document.querySelector("txtName").value;
+            alert(name);
+        }
+
+        function readState() {
+            debugger;
+            var name = document.getElementById("dpdlState").value;
+            alert(name);
+        }
+
+        function readCheck() {
+            debugger;
+            var name = document.getElementById("dpdlState").value;
+            alert(name);
+        }
+        //querySelector - it is used to access the element by using the css selector. It will return the first element which matches the selector.
+    </script>
+
+    <div class="row">
+        <div class="col-3">
+            <input type="text" placeholder="Enter name" />
+        </div>
+        <div class="col-2">
+            <button class="btn btn-primary" onclick="readTextValue()">Read</button>
+        </div>
+    </div>
+</body>
+</html>

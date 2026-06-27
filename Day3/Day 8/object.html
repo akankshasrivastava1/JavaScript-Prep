@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // key : value
+        //field : value
+        //property : value
+
+        var studentObj = {
+            studName: "John Doe",
+            rollNo: 123,
+            isActive : false,
+            lastActiveDate: new Date(),
+        }
+        
+        studentObj.city = "Pune";
+        console.log(studentObj.city);
+
+        var keyName = "rollNo";
+        console.log(studentObj[keyName]);
+        console.log(studentObj.studName);
+        console.log(studentObj['isActive']);
+
+        studentObj.rollNo = 222;
+
+        console.log(studentObj[keyName]);
+
+        studentObj['studName'] = "Jane Doe";
+
+        var employeeObj = {
+            "emp name": "Jane Smith",
+            empId: 456,
+        }
+        debugger;
+
+        var productObj = {
+            prodName: "Laptop",
+            price: 999.99,
+            image: 'my.jpg'
+        }
+
+        var keyList = Object.keys(productObj);
+        console.log(keyList);
+        debugger;
+        var valueList = Object.values(productObj);
+        console.log(valueList);
+
+        var entryList = Object.entries(productObj);
+        console.log(entryList);
+
+        var currentDate = new Date();
+        var course = "JavaScript";
+    </script>
+</body>
+</html>

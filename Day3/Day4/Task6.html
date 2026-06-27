@@ -1,0 +1,23 @@
+<!-- Create a one span and provide id.
+Write the anything under the span
+Read the value of the span by using getElementById and display that in confirm popup. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <span id="mySpan">This is the span content.</span>
+    <button onclick="readSpanValue()">Read Span Value</button>
+
+    <script>
+        function readSpanValue() {
+            var spanValue = document.getElementById("mySpan").textContent;
+            alert(spanValue);
+        }
+    </script>
+</body>
+</html>

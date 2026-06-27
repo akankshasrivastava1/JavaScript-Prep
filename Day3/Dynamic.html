@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <script>
+        function AddBackColor() {
+            var color= document.getElementById("txtcolor").value;
+            document.getElementById("div1").style.backgroundColor=color;
+        }
+        function showDiv2() {
+            document.getElementById("div2").style.display = "block";
+        }
+        function hideDiv2() {
+            document.getElementById("div2").style.display = "none";
+        }
+
+        function hideShowDiv2(value)
+        {
+            document.getElementById("div2").style.display = value;
+        }
+
+        var isDiv2Hidden = false;
+
+        function toggleDiv2() {
+            isDiv2Hidden = !isDiv2Hidden;
+            document.getElementById("div2").style.display = isDiv2Hidden ? "none" : "block";
+        }
+
+        function addDiv5Class() {
+            var className = document.getElementById("txtcolor1").value;
+            document.getElementById("div5").classList.add(className);
+        }
+    </script>
+    <div class="row">
+        <div class="col-3 p-3" id="div1" style="background-color: rgb(185, 173, 230);">
+            Div 1
+        </div>
+        <div class="col-2">
+            <input type="color" id="txtcolor">
+            <button class="btn btn-primary" onclick="AddBackColor()">Change Color</button>
+        </div>
+    </div>
+    <hr>
+
+    <div class="row">
+        <div class="col-3">
+            <div id="div-6" style="padding: 30px;">
+                <button onclick="toggleDiv2()">Toggle Classes</button>
+            </div>
+        </div>
+    </div>
+ <hr>
+    
+    <div class="row">
+        <div class="col-3">
+            <div id="div2" class="p-3 bg-success">
+                Div 2
+            </div>
+        </div>
+        <div class="col-3">
+            <button onclick="toggleDiv2()">Show</button>
+            <button onclick="toggleDiv2()">Hide</button>
+        </div>
+    </div>
+<hr>
+
+    <div class="row">
+        <div class="col-3">
+            <div id="div3" class="p-3 bg-success">
+                Div 3
+            </div>
+        </div>
+        <div  class="col-3">
+           <input type="text" oninput="onwidthChange(event)" placeholder="width">
+           <input type="text" oninput="onheightChange(event)" placeholder="height">
+           <!-- <p onclick="onwidthChange(event)">This is Text Para</p> -->
+        </div>
+    </div>
+    <hr>
+
+    <div class="row">
+        <div class="col-3">
+            <div id="div4" class="p-3 bg-success" >
+                Div 4
+            </div>
+        </div>
+        <div class="col-3">
+           <input type="text" id="txtWidth" placeholder="width">
+           <input type="text" id="txtHeight"  placeholder="height">
+           <input type="color" id="txtBackColor" placeholder="background color">
+           <button onclick="AddCss()">Add CSS</button>
+        </div>
+    </div>
+    <hr>
+
+    <div class="row">
+        <div class="col-3 p-3" id="div5" ></div>
+            Div 5
+        </div>
+        <div class="col-2">
+            <input type="text" id="txtcolor1">
+            <button  onclick="addDiv5Class()">Add Class</button>
+            <button  onclick="AddBackColor()">Change Color</button>
+        </div>
+    </div>
+    <hr>
+    <script>
+        var isSuccessClass = true;
+
+        function toggleDiv6Class() {
+           isSuccessClass = !isSuccessClass;
+           if(isSuccessClass) {
+            document.getElementById("div-6").classList.add("bg-success");
+            document.getElementById("div-6").classList.remove("bg-danger");
+           }
+           else
+           {
+            document.getElementById("div-6").classList.add("bg-danger");
+            document.getElementById("div-6").classList.remove("bg-success");
+           }
+        }
+
+        function getElementValue(elementId) {
+            return document.getElementById(elementId).value;
+        }
+        function AddCss() {
+
+            var width = getElementValue("txtWidth");
+            var height = getElementValue("txtHeight");
+            var backColor = getElementValue("txtBackColor");
+
+        
+            var myDiv4 = document.getElementById("div4");
+
+            myDiv4.style.width = width;
+            myDiv4.style.height = height;
+            myDiv4.style.backgroundColor = backColor;
+        }
+
+        function onwidthChange(event) {
+            var width = event.target.value;
+            document.getElementById("div3").style.width = width;
+        }
+
+        function onheightChange(event) {
+            var height = event.target.value;
+            document.getElementById("div3").style.height = height;
+        }
+    </script>
+</body>
+</html>

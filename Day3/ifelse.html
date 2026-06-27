@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <script>
+        var stud1 = "akanksha";
+
+        if(true)
+        {
+            console.log("True Block");
+        }
+
+        function checkEvenOdd() {
+            var num = document.getElementById("txtNum").value;
+            if (num % 2 == 0) {
+                document.getElementById("myPara").innerText = "Even Number";
+            }
+            else {
+                document.getElementById("myPara").innerText = "Odd Number";
+            }
+        }
+
+        function getDayName() {
+            var numb = document.getElementById("txtDayNo").value;
+
+            // var number = Number(numb);
+            // var number1 = parseInt(numb);
+            // var number2 = +numb;
+            switch(numb){
+                case '1':
+                    document.getElementById("myPara").innerText = "Monday";
+                    break;
+                case '2':
+                    document.getElementById("myPara").innerText = "Tuesday";
+                    break;
+                case '3':
+                    document.getElementById("myPara").innerText = "Wednesday";
+                    break;
+                case '4':
+                    document.getElementById("myPara").innerText = "Thursday";
+                    break;
+                case '5':
+                    document.getElementById("myPara").innerText = "Friday";
+                    break;
+                case '6':
+                    document.getElementById("myPara").innerText = "Saturday";
+                    break;
+                case '7':
+                    document.getElementById("myPara").innerText = "Sunday";
+                    break;
+                default:
+                    document.getElementById("myPara").innerText = "Invalid Day Number";
+            }
+            // var numb = document.getElementById("txtDayNo").value;
+            // if (numb == 1) {
+            //     document.getElementById("myPara").innerText = "Monday";
+            // }
+            // else if (numb == 2) {
+            //     document.getElementById("myPara").innerText = "Tuesday";
+            // }
+            // else if (numb == 3) {
+            //     document.getElementById("myPara").innerText = "Wednesday";
+            // }
+            // else if (numb == 4) {
+            //     document.getElementById("myPara").innerText = "Thursday";
+            // }
+            // else if (numb == 5) {
+            //     document.getElementById("myPara").innerText = "Friday";
+            // }
+            // else if (numb == 6) {
+            //     document.getElementById("myPara").innerText = "Saturday";
+            // }
+            // else if (numb == 7) {
+            //     document.getElementById("myPara").innerText = "Sunday";
+            // }
+            // else {
+            //     document.getElementById("myPara").innerText = "Invalid Day Number";
+            // }
+        }
+    </script>
+    <div class="row">
+        <div class="col-3">
+            <input type="text" id="txtNum">
+        </div>
+        <div class="col-2">
+            <button onclick="checkEvenOdd()">Check no</button>
+        </div>
+        <div class="col-2">
+            <p id="myPara"></p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-3">
+            <input type="text" id="txtDayNo">
+        </div>
+        <div class="col-2">
+            <button onclick="getDayName()">Get Day NAme</button>
+        </div>
+        <div class="col-2">
+            <p id="myPara"></p>
+        </div>
+    </div>
+</body>
+</html>;

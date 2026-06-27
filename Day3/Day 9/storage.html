@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="row">
+        <div class="col-3">
+            <input type="text" id="txtCourseName" >
+        </div>
+        <div class="col-2">
+            <button onclick="saveCourse()">Save Course</button>
+        </div>
+        <div class="col-2">
+            <button onclick="removeCourse()">Clear Local Storage</button>
+        </div>
+        <div class="col-2">
+            <button onclick="removeCourseAll()">Clear All Local Storage</button>
+        </div>
+    </div>
+    <script>
+        var localData = localStorage.getItem('courseName');
+        debugger;
+        if(localData != null){
+            console.log(localData);
+        }
+        document.getElementById('txtCourseName').value = localData;
+
+        //session storage: allows you to store data for the duration of the page session. The data is cleared when the page session ends (e.g., when the browser tab is closed).
+        //local storage: allows you to store data persistently across browser sessions. The data is not cleared when the browser is closed.
+        //cookie storage: allows you to store small amounts of data on the client-side. Cookies are sent with every HTTP request to the server.
+        function saveCourse(){
+            var courseName = document.getElementById('txtCourseName').value;
+            localStorage.setItem('courseName', courseName);
+            sessionStorage.setItem('courseName', courseName);
+            document.cookie = "courseName=" + courseName + "; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/";
+        }
+
+        function removeCourse(){
+            localStorage.removeItem('courseName');
+            sessionStorage.removeItem('courseName');
+            document.cookie = "courseName=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        }
+
+        function removeCourseAll(){
+            localStorage.clear();
+            sessionStorage.clear();
+           // document.cookie = "courseName=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        }
+
+
+    </script>
+</body>
+</html>

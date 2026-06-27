@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <ul id = "cityUl">
+    </ul> -->
+    <div class="row" id="myRow">
+
+    </div>
+    <script>
+        var cityList = ["Delhi", "Mumbai", "Bangalore", "Chennai", "Kolkata"];
+
+        var myColDiv = document.createElement("div");
+        myColDiv.className.add("col-3");
+
+        var mycol2 = document.createElement("div");
+        mycol2.className.add("col-3");
+
+        var mySpan = document.createElement("span");
+        mySpan.textContent = "City Name";
+
+        var text = document.createElement("input");
+        text.type = "text";
+        text.value = element;
+
+        mycol2.append(text);
+        
+        document.getElementById("myRow").appendChild(mycol2);
+        // var cityList = ["Delhi", "Mumbai", "Bangalore", "Chennai", "Kolkata"];
+
+        // for(var i = 0; i < cityList.length; i++) {
+        //    // var city = cityList[i];
+        //     var li = document.createElement("li");
+        //     li.textContent = cityList[i];
+        //     document.getElementById("cityUl").appendChild(li);
+        // }
+    </script>
+</body>
+</html>
